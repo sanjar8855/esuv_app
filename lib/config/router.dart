@@ -3,8 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../features/auth/presentation/providers/auth_provider.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
+import '../features/customers/presentation/screens/add_customer_screen.dart';
+import '../features/customers/presentation/screens/customer_detail_screen.dart';
 import '../features/customers/presentation/screens/customers_list_screen.dart';
+import '../features/customers/presentation/screens/edit_customer_screen.dart';
 import '../features/dashboard/presentation/screens/dashboard_screen.dart';
+import '../features/payments/presentation/screens/add_payment_screen.dart';
+import '../features/payments/presentation/screens/payments_list_screen.dart';
+import '../features/settings/presentation/screens/settings_screen.dart';
 import 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -36,6 +42,37 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const LoginScreen(),
       ),
 
+      // Customer routes (non-shell)
+      GoRoute(
+        path: AppRoutes.customerDetail,
+        builder: (context, state) {
+          final id = int.parse(state.pathParameters['id']!);
+          return CustomerDetailScreen(customerId: id);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.addCustomer,
+        builder: (context, state) => const AddCustomerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.editCustomer,
+        builder: (context, state) {
+          final id = int.parse(state.pathParameters['id']!);
+          return EditCustomerScreen(customerId: id);
+        },
+      ),
+
+      // Payment routes (non-shell)
+      GoRoute(
+        path: AppRoutes.addPayment,
+        builder: (context, state) {
+          final customerId = state.uri.queryParameters['customerId'];
+          return AddPaymentScreen(
+            customerId: customerId != null ? int.parse(customerId) : null,
+          );
+        },
+      ),
+
       // Main app routes
       ShellRoute(
         builder: (context, state, child) {
@@ -50,7 +87,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.customers,
             builder: (context, state) => const CustomersListScreen(),
           ),
-          // Add more routes here
+          GoRoute(
+            path: AppRoutes.payments,
+            builder: (context, state) => const PaymentsListScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.settings,
+            builder: (context, state) => const SettingsScreen(),
+          ),
         ],
       ),
     ],
