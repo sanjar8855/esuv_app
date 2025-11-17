@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../config/routes.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../shared/widgets/error_widget.dart';
 import '../../../../shared/widgets/loading_indicator.dart';
@@ -41,7 +43,7 @@ class _CustomersListScreenState extends ConsumerState<CustomersListScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // TODO: Navigate to add customer
+          context.push(AppRoutes.addCustomer);
         },
         child: const Icon(Icons.add),
       ),
@@ -86,7 +88,7 @@ class _CustomersListScreenState extends ConsumerState<CustomersListScreen> {
                         _searchController.text.isEmpty ? 'Mijoz qo\'shish' : null,
                     onAction: _searchController.text.isEmpty
                         ? () {
-                            // TODO: Navigate to add customer
+                            context.push(AppRoutes.addCustomer);
                           }
                         : null,
                   );
@@ -106,7 +108,9 @@ class _CustomersListScreenState extends ConsumerState<CustomersListScreen> {
                       return CustomerCard(
                         customer: customer,
                         onTap: () {
-                          // TODO: Navigate to customer detail
+                          context.push(
+                            AppRoutes.customerDetail.replaceFirst(':id', customer.id.toString()),
+                          );
                         },
                       );
                     },

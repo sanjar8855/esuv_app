@@ -17,7 +17,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
 
   return GoRouter(
-    initialLocation: AppRoutes.dashboard,
+    initialLocation: AppRoutes.customers,
     debugLogDiagnostics: true,
     redirect: (context, state) {
       final isAuthenticated = authState.isAuthenticated;
@@ -28,9 +28,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         return AppRoutes.login;
       }
 
-      // Redirect to dashboard if authenticated and trying to access login
+      // Redirect to customers if authenticated and trying to access login
       if (isAuthenticated && isLoggingIn) {
-        return AppRoutes.dashboard;
+        return AppRoutes.customers;
       }
 
       return null;

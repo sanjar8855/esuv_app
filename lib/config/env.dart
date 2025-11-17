@@ -2,7 +2,7 @@ class Environment {
   // API Configuration
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://esuv.uz/api',
+    defaultValue: 'https://esuv.uz',
   );
 
   static const String apiVersion = 'v1';

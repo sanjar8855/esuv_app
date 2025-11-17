@@ -14,7 +14,7 @@ class AuthRepository {
     final response = await _apiClient.post(
       ApiEndpoints.login,
       data: {
-        'email': email,
+        'login': email,
         'password': password,
       },
     );

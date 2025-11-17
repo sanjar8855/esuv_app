@@ -10,10 +10,10 @@ class User with _$User {
     required String name,
     required String email,
     String? phone,
-    String? companyName,
-    int? companyId,
+    @JsonKey(name: 'company_name') String? companyName,
+    @JsonKey(name: 'company_id') int? companyId,
     String? role,
-    DateTime? createdAt,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
   }) = _User;
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);

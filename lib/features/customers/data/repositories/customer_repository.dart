@@ -16,7 +16,7 @@ class CustomerRepository {
       ApiEndpoints.customers,
       queryParameters: {
         'page': page,
-        'limit': limit,
+        'per_page': limit,
         if (search != null && search.isNotEmpty) 'search': search,
       },
     );
